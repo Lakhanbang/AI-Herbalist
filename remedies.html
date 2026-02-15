@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remedy Finder - Vatika</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <h1>Vatika</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="remedies.html" class="active">Remedy Finder</a></li>
+                    <li><a href="plantguide.html">Plant Guide</a></li>
+                     <li><a href="ai-herbalist.html">AI Herbalist</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Remedy Finder Section -->
+    <section class="remedy-finder">
+        <div class="container">
+            <h2>Find a Natural Remedy</h2>
+            <p>What health issue are you facing? Type it below (e.g., 'Headache', 'Indigestion', 'Sore Throat').</p>
+            
+            <div class="search-container">
+                <input type="text" id="symptomInput" placeholder="Enter your health issue...">
+                <button id="searchRemedies" class="btn-primary">Search</button>
+            </div>
+            <!-- Add this section after the search container in remedies.html -->
+<section class="featured-remedies">
+    <div class="container">
+        <h2>Popular Natural Remedies</h2>
+        <div class="remedy-grid">
+            <!-- Sample remedies that will always be visible -->
+            <div class="remedy-card">
+                <h4>Immunity Boosting Kadha</h4>
+                <p>A traditional Indian herbal drink to strengthen your immune system and fight infections.</p>
+                <div class="remedy-meta">
+                    <span class="remedy-tag">Immunity</span>
+                    <span class="remedy-tag">Cold & Flu</span>
+                </div>
+            </div>
+            
+            <div class="remedy-card">
+                <h4>Digestive Ginger Tea</h4>
+                <p>Soothing tea for indigestion, bloating, and stomach discomfort after meals.</p>
+                <div class="remedy-meta">
+                    <span class="remedy-tag">Digestion</span>
+                    <span class="remedy-tag">Bloating</span>
+                </div>
+            </div>
+            
+            <div class="remedy-card">
+                <h4>Stress Relief Tulsi Tea</h4>
+                <p>Calming herbal tea to reduce stress, anxiety, and promote mental clarity.</p>
+                <div class="remedy-meta">
+                    <span class="remedy-tag">Stress</span>
+                    <span class="remedy-tag">Anxiety</span>
+                </div>
+            </div>
+            
+            <div class="remedy-card">
+                <h4>Skin Glow Turmeric Mask</h4>
+                <p>Natural face mask for glowing skin, acne reduction, and skin rejuvenation.</p>
+                <div class="remedy-meta">
+                    <span class="remedy-tag">Skin Care</span>
+                    <span class="remedy-tag">Acne</span>
+                </div>
+            </div>
+            
+            <div class="remedy-card">
+                <h4>Headache Relief Paste</h4>
+                <p>Natural topical application for quick relief from headaches and migraines.</p>
+                <div class="remedy-meta">
+                    <span class="remedy-tag">Headache</span>
+                    <span class="remedy-tag">Pain Relief</span>
+                </div>
+            </div>
+            
+            <div class="remedy-card">
+                <h4>Sleep Enhancing Milk</h4>
+                <p>Warm milk with herbs to promote deep, restful sleep and reduce insomnia.</p>
+                <div class="remedy-meta">
+                    <span class="remedy-tag">Sleep</span>
+                    <span class="remedy-tag">Insomnia</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+            
+            <div id="resultsSection" class="results-section" style="display: none;">
+                <h3 id="resultsTitle">Showing Remedies for: <span id="searchTerm"></span></h3>
+                <div id="remedyResults">
+                    <!-- Remedy results will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Vatika</h3>
+                    <p>Nature's Pharmacy, Unlocked</p>
+                </div>
+                <div class="footer-links">
+                    <a href="disclaimer.html">Disclaimer</a>
+                    <p>&copy; 2025 Vatika | All Rights Reserved</p>
+                </div>
+            </div>
+            <div class="disclaimer-note">
+                <p><strong>Disclaimer:</strong> The information on this site is not a substitute for professional medical advice. Please consult a doctor for any health concerns.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/remedyData.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

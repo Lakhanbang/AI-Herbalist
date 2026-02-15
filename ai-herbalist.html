@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Herbalist - Vatika</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .ai-herbalist {
+            padding: 2rem 0;
+            background: linear-gradient(135deg, #f8fdf6 0%, #e8f5e9 100%);
+            min-height: 100vh;
+        }
+
+        .ai-header {
+            text-align: center;
+            padding: 2rem 0;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+            color: white;
+            margin-bottom: 2rem;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .ai-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ffffff, var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .ai-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .ai-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .ai-card {
+            background: var(--background-white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .ai-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .ai-card h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ai-card h2 i {
+            color: var(--secondary-color);
+        }
+
+        .ai-input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .ai-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--background-light);
+        }
+
+        .ai-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(45,90,39,0.1);
+        }
+
+        .ai-button {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .ai-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .ai-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .ai-result {
+            background: var(--background-light);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            max-height: 500px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+        }
+
+        .ai-loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+        }
+
+        .ai-loading i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .ai-error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #c62828;
+        }
+
+        .herb-detail, .remedy-detail, .plant-detail {
+            line-height: 1.6;
+        }
+
+        .herb-detail h3, .remedy-detail h3, .plant-detail h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .medicinal-uses, .ingredients-list, .instructions-list {
+            margin: 1rem 0;
+        }
+
+        .use-item, .ingredient-item {
+            background: var(--background-white);
+            padding: 0.8rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--secondary-color);
+        }
+
+        .instructions-list ol {
+            margin-left: 1.5rem;
+        }
+
+        .instructions-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .ai-container {
+                grid-template-columns: 1fr;
+                padding: 0 15px;
+            }
+            
+            .ai-card {
+                padding: 1.5rem;
+            }
+            
+            .ai-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <h1>Vatika</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="remedies.html">Remedy Finder</a></li>
+                    <li><a href="plantguide.html">Plant Guide</a></li>
+                    <li><a href="ai-herbalist.html" class="active">AI Herbalist</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- AI Herbalist Section -->
+    <section class="ai-herbalist">
+        <div class="ai-header">
+            <div class="container">
+                <h1><i class="fas fa-robot"></i> AI Herbalist</h1>
+                <p>Ask our AI about herbs, remedies, or planting guides. Get instant, personalized responses!</p>
+            </div>
+        </div>
+
+        <div class="ai-container">
+            <!-- Herb Detail Card -->
+            <div class="ai-card">
+                <h2><i class="fas fa-seedling"></i> Herb Detail</h2>
+                <div class="ai-input-group">
+                    <input type="text" id="herbInput" class="ai-input" placeholder="Enter herb name (e.g., Tulsi, Turmeric, Ashwagandha)...">
+                </div>
+                <button onclick="fetchHerb()" class="ai-button" id="herbButton">
+                    <i class="fas fa-search"></i> Get Herb Details
+                </button>
+                <div id="herbResult" class="ai-result" style="display: none;"></div>
+            </div>
+
+            <!-- Remedies Card -->
+            <div class="ai-card">
+                <h2><i class="fas fa-heartbeat"></i> Natural Remedies</h2>
+                <div class="ai-input-group">
+                    <input type="text" id="remedyInput" class="ai-input" placeholder="Describe symptoms or health issue (e.g., headache, cold, stress)...">
+                </div>
+                <button onclick="fetchRemedy()" class="ai-button" id="remedyButton">
+                    <i class="fas fa-mortar-pestle"></i> Find Remedies
+                </button>
+                <div id="remedyResult" class="ai-result" style="display: none;"></div>
+            </div>
+
+            <!-- Plant Guide Card -->
+            <div class="ai-card">
+                <h2><i class="fas fa-leaf"></i> Grow Herbs</h2>
+                <div class="ai-input-group">
+                    <input type="text" id="plantInput" class="ai-input" placeholder="Enter herb and location (e.g., Tulsi in Delhi, Mint in Bangalore)...">
+                </div>
+                <button onclick="fetchPlant()" class="ai-button" id="plantButton">
+                    <i class="fas fa-tree"></i> Get Planting Guide
+                </button>
+                <div id="plantResult" class="ai-result" style="display: none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Vatika</h3>
+                    <p>Nature's Pharmacy, Unlocked</p>
+                </div>
+                <div class="footer-links">
+                    <a href="disclaimer.html">Disclaimer</a>
+                    <p>&copy; 2025 Vatika | All Rights Reserved</p>
+                </div>
+            </div>
+            <div class="disclaimer-note">
+                <p><strong>Disclaimer:</strong> The information on this site is not a substitute for professional medical advice. Please consult a doctor for any health concerns.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/ai-herbalist.js"></script>
+</body>
+</html>

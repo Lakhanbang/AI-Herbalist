@@ -1,0 +1,18 @@
+##CORE TECHNOLOGIES
+
+HTML5
+CSS3
+JavaScript ES6+
+
+##CDN LIBRARIES 
+Font Awesome 6.5.0 - Icon library
+Google Fonts - Poppins & Playfair Display fonts
+
+## API & BACKEND SERVICES
+
+Groq API - AI-powered herb & remedy search
+  - Sign up: https://console.groq.com
+  - Free tier available
+
+## DEVELOPMENT TOOLS (Install via npm)
+npm install --save-dev live-server prettier eslint stylelint htmlhint browser-sync concurrently gh-pages

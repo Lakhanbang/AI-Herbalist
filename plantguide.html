@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Guide - Vatika</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <h1>Vatika</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="remedies.html">Remedy Finder</a></li>
+                    <li><a href="plantguide.html" class="active">Plant Guide</a></li>
+                     <li><a href="ai-herbalist.html">AI Herbalist</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Plant Guide Section -->
+    <section class="plant-guide">
+        <div class="container">
+            <h2>Herb Planting Guide</h2>
+            <p>Enter a city or place name from India to find herbs that can be grown there and learn how to cultivate them.</p>
+            
+            <div class="search-container">
+                <input type="text" id="locationInput" placeholder="Enter city or place in India...">
+                <button id="searchLocation" class="btn-primary">Search</button>
+            </div>
+            
+            <!-- Add this section after the search container in plantguide.html -->
+<section class="featured-locations">
+    <div class="container">
+        <h2>Popular Planting Locations</h2>
+        <div class="location-grid">
+            <!-- Sample locations that will always be visible -->
+            <div class="location-card">
+                <h4>Delhi & NCR</h4>
+                <p>Perfect for growing Tulsi, Mint, Aloe Vera in urban gardens and balconies.</p>
+                <div class="location-meta">
+                    <span class="climate-tag">Semi-arid Climate</span>
+                    <span class="season-tag">Year-round Growing</span>
+                </div>
+            </div>
+            
+            <div class="location-card">
+                <h4>Mumbai & Western Coast</h4>
+                <p>Ideal for Neem, Turmeric, Cinnamon in tropical coastal conditions.</p>
+                <div class="location-meta">
+                    <span class="climate-tag">Tropical Climate</span>
+                    <span class="season-tag">High Humidity</span>
+                </div>
+            </div>
+            
+            <div class="location-card">
+                <h4>Bangalore & Karnataka</h4>
+                <p>Excellent for Brahmi, Ashwagandha, Mint in moderate climate.</p>
+                <div class="location-meta">
+                    <span class="climate-tag">Moderate Climate</span>
+                    <span class="season-tag">Year-round</span>
+                </div>
+            </div>
+            
+            <div class="location-card">
+                <h4>Kolkata & East India</h4>
+                <p>Great for Ginger, Turmeric, Tulsi in humid subtropical conditions.</p>
+                <div class="location-meta">
+                    <span class="climate-tag">Humid Subtropical</span>
+                    <span class="season-tag">Monsoon Friendly</span>
+                </div>
+            </div>
+            
+            <div class="location-card">
+                <h4>Pune & Maharashtra</h4>
+                <p>Suitable for Ashwagandha, Turmeric, Mint in semi-arid conditions.</p>
+                <div class="location-meta">
+                    <span class="climate-tag">Semi-arid</span>
+                    <span class="season-tag">Drought Tolerant</span>
+                </div>
+            </div>
+            
+            <div class="location-card">
+                <h4>Hyderabad & Telangana</h4>
+                <p>Perfect for Aloe Vera, Neem, Tulsi in hot dry conditions.</p>
+                <div class="location-meta">
+                    <span class="climate-tag">Hot Dry</span>
+                    <span class="season-tag">Low Maintenance</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+            <div id="locationResults" class="location-results" style="display: none;">
+                <h3 id="locationTitle">Herbs for: <span id="locationName"></span></h3>
+                <div id="herbLocationResults">
+                    <!-- Location-specific herb results will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Vatika</h3>
+                    <p>Nature's Pharmacy, Unlocked</p>
+                </div>
+                <div class="footer-links">
+                    <a href="disclaimer.html">Disclaimer</a>
+                    <p>&copy; 2025 Vatika | All Rights Reserved</p>
+                </div>
+            </div>
+            <div class="disclaimer-note">
+                <p><strong>Disclaimer:</strong> The information on this site is not a substitute for professional medical advice. Please consult a doctor for any health concerns.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/locationData.js"></script>
+    <script src="js/herbData.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
