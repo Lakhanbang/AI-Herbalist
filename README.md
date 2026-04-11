@@ -7,7 +7,7 @@ Vatika is a comprehensive herbal medicine website that provides detailed informa
 - Herb Directory: Browse 20+ medicinal herbs with detailed information including botanical names, habitats, medicinal uses, preparation methods, and precautions
 - Remedy Finder: Search natural remedies for common health issues like headaches, coughs, indigestion, and more
 - Planting Guide: Get customized herb growing advice based on your location and climate
-- AI-Powered Search: Integration with Groq API for intelligent herb and remedy suggestions
+- AI-Powered Search: Integration with Google Gemini for intelligent herb, remedy, and planting responses
 - Interactive Design: Modern, responsive interface with smooth animations and mobile support
 - Educational Content: Scientifically-backed information about herbal medicine and traditional healing practices
 
@@ -46,6 +46,22 @@ vatika/
 |── package-lock.json
 |── package.json
 |── server.js
+|── server-enhanced.js
+|── .env.example
+
+## Setup
+
+1. Install dependencies:
+   `npm install`
+2. Create a `.env` file from `.env.example`
+3. Add one of these variables with your real Gemini key:
+   `GEMINI_API_KEY`
+   `GOOGLE_API_KEY`
+   `GOOGLE_GENERATIVE_AI_API_KEY`
+4. Start the app:
+   `npm start`
+
+The site and API will run on `http://localhost:3000`, and the AI page is available at `http://localhost:3000/ai-herbalist.html`.
 
 
 ![alt text](image.png)

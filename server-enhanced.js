@@ -1,16 +1,30 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
 dotenv.config();
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use(express.static(__dirname));
 
 // Cache with type-specific keys
 const cache = new Map();
+
+function getGeminiApiKey() {
+    return (
+        process.env.GEMINI_API_KEY ||
+        process.env.GOOGLE_API_KEY ||
+        process.env.GOOGLE_GENERATIVE_AI_API_KEY ||
+        ''
+    ).trim();
+}
 
 // Enhanced AI Response Function
 async function getAIResponse(userInput, type) {
@@ -22,17 +36,18 @@ async function getAIResponse(userInput, type) {
             return cache.get(cacheKey);
         }
 
-        if (!process.env.GEMINI_API_KEY) {
-            throw new Error('GEMINI_API_KEY is not set');
+        const apiKey = getGeminiApiKey();
+        if (!apiKey) {
+            throw new Error('Set GEMINI_API_KEY, GOOGLE_API_KEY, or GOOGLE_GENERATIVE_AI_API_KEY in your .env file');
         }
 
-        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+        const genAI = new GoogleGenerativeAI(apiKey);
         
-        // Use Gemini 2.0 Flash models
+        // Prefer current stable Gemini models and keep one legacy fallback.
         const modelNames = [
-            "gemini-2.0-flash", 
-            "gemini-1.5-flash",
-            "gemini-pro"
+            "gemini-2.5-flash",
+            "gemini-2.0-flash",
+            "gemini-1.5-pro-002"
         ];
         
         let lastError = null;
@@ -268,12 +283,21 @@ app.post("/api/query", async (req, res) => {
 
 // Health check
 app.get('/health', (req, res) => {
+    const apiKey = getGeminiApiKey();
     res.json({ 
         status: 'OK', 
         message: 'Enhanced AI Herbalist Server',
-        geminiConfigured: !!process.env.GEMINI_API_KEY,
+        geminiConfigured: !!apiKey,
         timestamp: new Date().toISOString()
     });
+});
+
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+app.get('/ai-herbalist', (req, res) => {
+    res.sendFile(path.join(__dirname, 'ai-herbalist.html'));
 });
 
 const PORT = process.env.PORT || 3000;
@@ -282,7 +306,7 @@ app.listen(PORT, () => {
 🎯 Enhanced AI Server running on http://localhost:${PORT}
 🔍 Health: http://localhost:${PORT}/health
 
-🚀 Using Gemini 2.0 Flash for dynamic responses
+🚀 Using Gemini 2.5 Flash for dynamic responses
 🌿 Remedies are now dynamic and specific to each condition!
     `);
 });
