@@ -4,6 +4,9 @@
   "type": "module",
   "description": "AI Herbalist for Vatika project",
   "main": "server-enhanced.js",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "start": "node server-enhanced.js",
     "start-enhanced": "node server-enhanced.js",

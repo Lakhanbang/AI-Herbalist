@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: vatika-ai-herbalist
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false

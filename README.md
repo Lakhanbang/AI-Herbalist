@@ -63,6 +63,27 @@ vatika/
 
 The site and API will run on `http://localhost:3000`, and the AI page is available at `http://localhost:3000/ai-herbalist.html`.
 
+## Deploy
+
+Recommended: Render
+
+1. Push this project to GitHub.
+2. Create a new Web Service on Render and connect the repo.
+3. Render will detect `render.yaml` automatically.
+4. Add environment variable:
+   `GEMINI_API_KEY=your_real_key`
+5. Deploy.
+
+Render settings used by this project:
+- Build command: `npm install`
+- Start command: `npm start`
+- Runtime: `Node`
+
+Important:
+- Do not commit your real `.env` file.
+- `.env.example` should only contain placeholders.
+- If a real Gemini key was ever committed anywhere, rotate it before deploying.
+
 
 ![alt text](image.png)
 ![alt text](image-1.png)
