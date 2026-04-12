@@ -74,6 +74,10 @@ Recommended: Render
    `GEMINI_API_KEY=your_real_key`
 5. Deploy.
 
+
+Live: https://ai-herbalist.onrender.com/
+
+
 Render settings used by this project:
 - Build command: `npm install`
 - Start command: `npm start`
